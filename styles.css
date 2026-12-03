@@ -44,7 +44,7 @@ h1,h2,h3,b,strong { font-family: "Manrope", sans-serif; }
 .mobile-menu-button span { display: block; width: 17px; height: 2px; margin: 3px auto; border-radius: 4px; background: currentColor; }
 .hero-wrap { padding-top: 28px; }
 .hero-panel { position: relative; min-height: 414px; display: flex; align-items: center; overflow: hidden; padding: 56px clamp(28px,6vw,72px); border-radius: 26px; isolation: isolate; color: white; background: #102b68; box-shadow: 0 23px 65px rgba(15,35,87,.16); }
-.hero-panel:before { position: absolute; z-index: -3; inset: 0; background: url("https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1900&q=85") center 48%/cover; content: ""; transform: scale(1.025); animation: hero-zoom 16s ease-in-out infinite alternate; }
+.hero-panel:before { position: absolute; z-index: -3; inset: 0; background: url("https://smkbhinakaryacool.blogspot.com/2019/03/keseruan-sekolah-di-smk-bhina-karya_12.html") center 48%/cover; content: ""; transform: scale(1.025); animation: hero-zoom 16s ease-in-out infinite alternate; }
 .hero-panel:after { position: absolute; z-index: -2; inset: 0; background: linear-gradient(100deg,rgba(8,19,48,.95),rgba(17,44,106,.87) 56%,rgba(30,64,175,.76)); content: ""; }
 .hero-glow { position: absolute; z-index: -1; top: -160px; right: 0; width: 550px; height: 550px; border: 1px solid rgba(255,255,255,.12); border-radius: 50%; box-shadow: 0 0 0 34px rgba(255,255,255,.035),0 0 0 70px rgba(255,255,255,.025); animation: orbit 24s linear infinite; }
 .hero-dots { position: absolute; z-index: -1; inset: 0; background-image: radial-gradient(rgba(255,255,255,.24) .8px,transparent .8px); background-size: 19px 19px; opacity: .16; mask-image: linear-gradient(90deg,transparent 25%,black); }
