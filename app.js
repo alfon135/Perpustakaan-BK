@@ -390,11 +390,16 @@
       const errorElement = document.getElementById("login-error");
       errorElement.classList.add("hidden");
       const data = new FormData(loginForm);
+      const email = String(data.get("email") || "").trim().toLowerCase();
+      if (!email.endsWith("@gmail.com")) {
+        showLogin("Gunakan alamat Gmail dengan akhiran @gmail.com.");
+        return;
+      }
       const button = loginForm.querySelector('[type="submit"]');
       button.disabled = true;
       button.textContent = "Memeriksa akun...";
       const { data: result, error } = await client.auth.signInWithPassword({
-        email: data.get("email"), password: data.get("password")
+        email, password: data.get("password")
       });
       button.disabled = false;
       button.innerHTML = "Masuk ke Dashboard <span>→</span>";
@@ -423,6 +428,15 @@
       showLogin();
       return;
     }
+    const normalizedEmail = (session.user.email || "").trim().toLowerCase();
+    if (!normalizedEmail.endsWith("@gmail.com")) {
+      await rejectLoginSession("Gunakan akun Gmail dengan akhiran @gmail.com.");
+      return;
+    }
+    if (!session.user.email_confirmed_at) {
+      await rejectLoginSession("Verifikasi alamat Gmail melalui tautan yang dikirim ke email sebelum masuk.");
+      return;
+    }
     const { data, error } = await client.from("admin_users")
       .select("user_id").eq("user_id", session.user.id).maybeSingle();
     if (error) {
@@ -430,8 +444,7 @@
       return;
     }
     if (!data) {
-      await client.auth.signOut({ scope: "local" });
-      showLogin("Akun ini belum didaftarkan sebagai administrator.");
+      await rejectLoginSession("Akun ini belum didaftarkan sebagai administrator.");
       return;
     }
     state.user = session.user;
@@ -442,6 +455,13 @@
     document.getElementById("admin-avatar").textContent = email.slice(0, 2).toUpperCase();
     document.getElementById("welcome-name").textContent = email.split("@")[0];
     await loadDashboardData();
+  }
+
+  async function rejectLoginSession(message) {
+    const { error } = await client.auth.signOut({ scope: "local" });
+    showLogin(error
+      ? `${message} Sesi lokal gagal diakhiri: ${readableError(error)}`
+      : message);
   }
 
   function bindDashboardEvents() {
