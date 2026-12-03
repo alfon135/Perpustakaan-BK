@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b132b">
+  <title>Dashboard — Pustaka Sekolah</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="supabase-config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js" defer></script>
+</head>
+<body class="dashboard-page">
+  <div id="login-screen" class="login-screen hidden">
+    <a class="login-brand brand" href="index.html"><span class="brand-mark">BK</span><span><b>Pustaka Sekolah</b><small>SMK Bhina Karya Karanganyar</small></span></a>
+    <section class="login-card">
+      <div class="login-kicker"><span class="login-mark">✳</span><span class="eyebrow">RUANG PENGELOLA</span></div>
+      <h1>Selamat datang kembali.</h1><p>Masuk untuk mengelola koleksi dan informasi perpustakaan.</p>
+      <form id="login-form" class="form-stack">
+        <label>Email pengelola<input class="input" type="email" name="email" placeholder="nama@sekolah.sch.id" autocomplete="username" required></label>
+        <label>Kata sandi<input class="input" type="password" name="password" placeholder="Masukkan kata sandi" autocomplete="current-password" required></label>
+        <button class="button button-blue button-wide" type="submit">Masuk ke Dashboard <span>→</span></button>
+        <p id="login-error" class="form-error hidden" role="alert"></p>
+      </form>
+      <a href="index.html" class="back-link">← Kembali ke halaman utama</a>
+      <p id="setup-notice" class="setup-notice hidden">Koneksi Supabase belum dikonfigurasi. Isi URL dan publishable/anon key di <code>supabase-config.js</code>.</p>
+    </section>
+    <div class="login-orbit orbit-one"></div><div class="login-orbit orbit-two"></div>
+  </div>
+
+  <div id="dashboard-shell" class="dashboard-shell hidden">
+    <aside id="dashboard-sidebar" class="dashboard-sidebar">
+      <a href="index.html" class="brand sidebar-brand"><span class="brand-mark">BK</span><span><b>Pustaka Sekolah</b><small>ADMIN CONSOLE</small></span></a>
+      <div class="sidebar-label">MENU UTAMA</div>
+      <nav class="sidebar-nav" aria-label="Menu dashboard">
+        <button class="sidebar-link active" data-view="overview"><span>◫</span> Ringkasan</button>
+        <button class="sidebar-link" data-view="books"><span>▤</span> Buku <i id="side-books-count">0</i></button>
+        <button class="sidebar-link" data-view="loans"><span>↗</span> Peminjaman <i id="side-loans-count">0</i></button>
+        <button class="sidebar-link" data-view="news"><span>◷</span> Berita <i id="side-news-count">0</i></button>
+        <button class="sidebar-link" data-view="works"><span>✳</span> Karya <i id="side-works-count">0</i></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-help"><span>✧</span><b>Ruang literasi</b><small>Kelola, bagikan, dan tumbuhkan semangat membaca.</small></div>
+        <button class="sidebar-link" data-view="settings"><span>⚙</span> Pengaturan</button>
+        <a href="index.html" class="sidebar-link sidebar-home"><span>↗</span> Lihat situs</a>
+        <div class="admin-profile"><span class="avatar" id="admin-avatar">BK</span><span><b id="admin-email">Pengelola</b><small>Administrator</small></span><span class="online-dot"></span></div>
+      </div>
+    </aside>
+    <main class="dashboard-main">
+      <header class="dashboard-topbar"><button class="mobile-menu-button dashboard-menu-button" data-sidebar-toggle aria-label="Buka menu"><span></span><span></span><span></span></button><div class="breadcrumb"><span>Pustaka Sekolah</span><i>/</i><b id="page-breadcrumb">Ringkasan</b></div><div class="topbar-actions"><span class="live-status"><i></i> Tersinkronisasi</span><a href="index.html" class="topbar-site-link">Lihat situs ↗</a></div></header>
+      <div class="dashboard-content">
+        <section id="view-overview" class="dashboard-view active">
+          <div class="dashboard-welcome"><div><span class="eyebrow">PANEL PENGELOLA</span><h1>Selamat datang, <em id="welcome-name">Pengelola</em></h1><p>Ringkasan aktivitas Pustaka Sekolah hari ini.</p></div><div class="welcome-date"><span>HARI INI</span><b id="today-date"></b></div></div>
+          <div class="stats-grid">
+            <article class="stat-card stat-books"><span class="stat-icon">▤</span><small>TOTAL KOLEKSI BUKU</small><strong id="stat-books">0</strong><span>Judul dalam katalog</span><i class="stat-decoration">▤</i></article>
+            <article class="stat-card stat-news"><span class="stat-icon">◷</span><small>BERITA TERBIT</small><strong id="stat-news">0</strong><span>Informasi untuk pembaca</span><i class="stat-decoration">◷</i></article>
+            <article class="stat-card stat-works"><span class="stat-icon">✳</span><small>KARYA DITAMPILKAN</small><strong id="stat-works">0</strong><span>Karya siswa dan guru</span><i class="stat-decoration">✳</i></article>
+            <article class="stat-card stat-loans"><span class="stat-icon">↗</span><small>PEMINJAMAN AKTIF</small><strong id="stat-loans">0</strong><span>Buku sedang dipinjam</span><i class="stat-decoration">↗</i></article>
+          </div>
+          <div class="overview-grid">
+            <section class="panel-card"><div class="panel-heading"><div><span class="eyebrow">AKTIVITAS TERBARU</span><h2>Baru ditambahkan</h2></div><button class="text-action" data-view="books">Kelola buku ↗</button></div><div id="recent-content" class="recent-list"></div><div id="recent-empty" class="empty-inline"><span>✧</span><b>Belum ada konten</b><small>Konten baru akan muncul di sini setelah ditambahkan.</small></div></section>
+            <section class="panel-card quick-panel"><div class="panel-heading"><div><span class="eyebrow">AKSES CEPAT</span><h2>Mulai mengelola</h2></div></div><button class="quick-action" data-create="books"><span class="quick-icon quick-blue">＋</span><span><b>Tambah buku</b><small>Lengkapi katalog perpustakaan</small></span><i>↗</i></button><button class="quick-action" data-create="news"><span class="quick-icon quick-orange">＋</span><span><b>Tulis berita</b><small>Bagikan informasi terbaru</small></span><i>↗</i></button><button class="quick-action" data-create="works"><span class="quick-icon quick-violet">＋</span><span><b>Terbitkan karya</b><small>Apresiasi ide warga sekolah</small></span><i>↗</i></button></section>
+          </div>
+          <div class="sync-banner"><span>✦</span><p><b>Terhubung lintas perangkat.</b> Perubahan yang disimpan akan tersinkron ke perangkat lain melalui Supabase.</p><span class="sync-badge">LIVE DATABASE</span></div>
+        </section>
+
+        <section id="view-books" class="dashboard-view">
+          <div class="view-heading"><div><span class="eyebrow">KATALOG PERPUSTAKAAN</span><h1>Kelola Buku</h1><p>Tambah, ubah, dan hapus koleksi buku.</p></div><button class="button button-blue" data-create="books">＋ Tambah buku</button></div>
+          <div class="table-toolbar"><label class="table-search"><span>⌕</span><input id="admin-book-search" type="search" placeholder="Cari judul, penulis, kategori..."></label><span id="book-total-label" class="table-count">0 buku</span></div>
+          <div class="table-wrap"><table><thead><tr><th>JUDUL BUKU</th><th>PENULIS</th><th>KATEGORI</th><th>TAHUN</th><th>STATUS</th><th></th></tr></thead><tbody id="admin-books"></tbody></table><div id="admin-books-empty" class="table-empty hidden">Belum ada buku. Tambahkan buku pertama untuk memulai.</div></div>
+        </section>
+
+        <section id="view-loans" class="dashboard-view">
+          <div class="view-heading"><div><span class="eyebrow">LAYANAN SIRKULASI</span><h1>Peminjaman Buku</h1><p>Lihat pengajuan dan tandai buku yang sudah dikembalikan.</p></div></div>
+          <div class="table-wrap"><table><thead><tr><th>PEMINJAM</th><th>BUKU</th><th>KELAS / JURUSAN</th><th>TANGGAL PINJAM</th><th>STATUS</th><th></th></tr></thead><tbody id="admin-loans"></tbody></table><div id="admin-loans-empty" class="table-empty hidden">Belum ada peminjaman buku.</div></div>
+        </section>
+
+        <section id="view-news" class="dashboard-view">
+          <div class="view-heading"><div><span class="eyebrow">KABAR SEKOLAH</span><h1>Kelola Berita</h1><p>Terbitkan informasi dan kegiatan perpustakaan.</p></div><button class="button button-blue" data-create="news">＋ Tulis berita</button></div>
+          <div id="admin-news" class="manage-grid"></div><div id="admin-news-empty" class="empty-state hidden"><span class="empty-symbol">◷</span><b>Belum ada berita</b><p>Berita yang kamu terbitkan akan tampil di situs utama.</p></div>
+        </section>
+
+        <section id="view-works" class="dashboard-view">
+          <div class="view-heading"><div><span class="eyebrow">RUANG KREATIVITAS</span><h1>Kelola Karya</h1><p>Bagikan karya siswa dan guru kepada komunitas sekolah.</p></div><button class="button button-blue" data-create="works">＋ Tambah karya</button></div>
+          <div id="admin-works" class="manage-grid"></div><div id="admin-works-empty" class="empty-state hidden"><span class="empty-symbol">✳</span><b>Belum ada karya</b><p>Karya yang diterbitkan akan tampil di situs utama.</p></div>
+        </section>
+
+        <section id="view-settings" class="dashboard-view">
+          <div class="view-heading"><div><span class="eyebrow">PREFERENSI DAN AKUN</span><h1>Pengaturan</h1><p>Atur tampilan, informasi perpustakaan, dan sesi akun.</p></div></div>
+          <div class="settings-layout">
+            <div class="settings-main">
+              <form id="site-settings-form" class="panel-card settings-card"><div class="panel-heading"><div><span class="eyebrow">INFORMASI PUBLIK</span><h2>Profil perpustakaan</h2></div><span class="settings-symbol">⌖</span></div><label>Nama sekolah<input class="input" name="school_name" required></label><label>Alamat<textarea class="input" name="address" rows="2"></textarea></label><label>Jam operasional<input class="input" name="opening_hours" placeholder="Senin–Jumat · 07.00–15.00 WIB"></label><label>Pengumuman beranda<input class="input" name="announcement" placeholder="Informasi untuk pengunjung"></label><button class="button button-blue settings-save" type="submit">Simpan perubahan <span>→</span></button><p class="settings-form-message" id="settings-message"></p></form>
+              <section class="panel-card settings-card"><div class="panel-heading"><div><span class="eyebrow">TAMPILAN</span><h2>Tema situs</h2></div><span class="settings-symbol">◐</span></div><p class="settings-description">Tema yang dipilih akan digunakan di situs utama dan dashboard.</p><div class="theme-options"><button class="theme-option active" data-theme-choice="light"><span class="theme-preview theme-preview-light">☼</span><b>Terang</b><small>Nyaman di siang hari</small></button><button class="theme-option" data-theme-choice="dark"><span class="theme-preview theme-preview-dark">☾</span><b>Gelap</b><small>Redupkan tampilan</small></button></div></section>
+              <section class="panel-card settings-card logout-card"><div class="panel-heading"><div><span class="eyebrow">KEAMANAN AKUN</span><h2>Sesi pengelola</h2></div><span class="settings-symbol">♙</span></div><p class="settings-description">Sesi login disimpan di perangkat ini dan tidak berakhir saat halaman ditutup. Keluar hanya melalui tombol berikut.</p><button id="logout-button" class="button button-danger" type="button">Keluar dari akun <span>↗</span></button></section>
+            </div>
+            <aside class="settings-aside"><div class="settings-tip"><span>✧</span><b>Perubahan tersinkron</b><p>Profil perpustakaan tersimpan di Supabase agar informasi yang sama tampil pada semua perangkat.</p></div><div class="settings-tip settings-tip-muted"><span>◈</span><b>Privasi sesi</b><p>Gunakan perangkat pribadi untuk menjaga akun pengelola tetap aman.</p></div></aside>
+          </div>
+        </section>
+        <footer class="dashboard-footer"><span>© <span id="dashboard-year"></span> Pustaka Sekolah</span><span>SMK Bhina Karya Karanganyar · Admin Console</span></footer>
+      </div>
+    </main>
+  </div>
+  <div id="entity-modal" class="modal-backdrop hidden" role="presentation"><section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="entity-modal-title"><div class="modal-heading"><div><span class="eyebrow" id="entity-modal-kicker">KONTEN BARU</span><h2 id="entity-modal-title"></h2></div><button class="modal-close" type="button" data-close-modal aria-label="Tutup">×</button></div><form id="entity-form" class="form-stack modal-form"><div id="entity-fields"></div><div id="modal-error" class="form-error hidden" role="alert"></div><div class="modal-actions"><button class="button button-quiet" type="button" data-close-modal>Batal</button><button id="entity-submit" class="button button-blue" type="submit">Simpan</button></div></form></section></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

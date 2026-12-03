@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b132b">
+  <meta name="description" content="Pustaka Sekolah SMK Bhina Karya Karanganyar">
+  <title>Pustaka Sekolah — SMK Bhina Karya Karanganyar</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="supabase-config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js" defer></script>
+</head>
+<body class="public-page">
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="#beranda" class="brand" aria-label="Pustaka Sekolah, beranda"><span class="brand-mark" aria-hidden="true">BK</span><span><b>Pustaka Sekolah</b><small id="brand-school">SMK Bhina Karya Karanganyar</small></span></a>
+      <button class="mobile-menu-button" type="button" aria-label="Buka navigasi" data-mobile-menu><span></span><span></span><span></span></button>
+      <nav class="site-nav" aria-label="Navigasi utama">
+        <a class="nav-link active" href="#beranda">Beranda</a>
+        <a class="nav-link" href="#cari-buku">Cari Buku</a>
+        <a class="nav-link" href="#digital">Buku Digital</a>
+        <a class="nav-link" href="#karya">Karya Siswa &amp; Guru</a>
+        <a class="nav-link" href="#berita">Berita</a>
+        <a class="nav-link" href="#informasi">Informasi</a>
+        <a class="button button-blue nav-dashboard" href="dashboard.html"><span aria-hidden="true">↗</span> Dashboard</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="beranda" class="page-container hero-wrap">
+      <div class="hero-panel">
+        <div class="hero-glow"></div><div class="hero-dots"></div>
+        <div class="hero-copy">
+          <div class="eyebrow eyebrow-glass"><span class="pulse-dot"></span>Sistem Manajemen Data Informasi Perpustakaan</div>
+          <h1>Selamat Datang di Perpustakaan <em>SMK Bhina Karya Karanganyar</em></h1>
+          <p class="hero-subtitle">Membaca hari ini, memimpin masa depan.</p>
+          <form id="catalog-search" class="hero-search">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input id="search-input" type="search" placeholder="Cari judul buku, penulis, penerbit, atau kategori..." aria-label="Cari buku">
+            <button type="submit" class="button button-blue"><span aria-hidden="true">⌕</span> Cari</button>
+          </form>
+          <div class="hero-footnote"><span><i class="pulse-dot"></i> Ruang belajar terbuka untuk semua</span><span><b id="hero-book-count">0</b> koleksi buku</span></div>
+        </div>
+        <div class="hero-stamp"><span class="stamp-icon">✳</span><small>RUANG BACA</small><strong>Buka.<br>Baca.<br><i>Berkarya.</i></strong></div>
+      </div>
+    </section>
+
+    <section class="page-container notice-wrap" aria-label="Pengumuman">
+      <div class="notice"><span class="notice-icon" aria-hidden="true">♧</span><p><b>Informasi Terkini:</b> <span id="announcement-text">Selamat datang di Sistem Perpustakaan Sekolah.</span></p><span class="notice-tag">PENGUMUMAN</span></div>
+    </section>
+
+    <section class="page-container feature-grid" aria-label="Layanan perpustakaan">
+      <a class="feature-card" href="#cari-buku"><span class="feature-icon icon-blue">▤</span><span><b>Koleksi Buku</b><small>Telusuri koleksi perpustakaan</small></span><span class="feature-arrow">↗</span></a>
+      <button class="feature-card" type="button" data-focus-search><span class="feature-icon icon-green">⌕</span><span><b>Pencarian Mudah</b><small>Temukan bacaan favoritmu</small></span><span class="feature-arrow">↗</span></button>
+      <a class="feature-card" href="dashboard.html"><span class="feature-icon icon-violet">♙</span><span><b>Ruang Pengelola</b><small>Masuk ke dashboard pustaka</small></span><span class="feature-arrow">↗</span></a>
+      <a class="feature-card" href="#informasi"><span class="feature-icon icon-orange">◷</span><span><b>Jam Layanan</b><small id="feature-hours">Senin–Jumat · 07.00–15.00</small></span><span class="feature-arrow">↗</span></a>
+    </section>
+
+    <section class="page-container section-block" aria-labelledby="category-title">
+      <div class="section-heading"><div><span class="eyebrow">JELAJAHI KOLEKSI</span><h2 id="category-title">Kategori Buku Populer</h2></div><p>Pilih kategori untuk menyaring koleksi</p></div>
+      <div class="category-grid">
+        <button class="category-tile cat-blue" data-category="Teknologi & IT"><span>⌘</span><b>Teknologi &amp; IT</b></button>
+        <button class="category-tile cat-green" data-category="Sains"><span>⚗</span><b>Sains</b></button>
+        <button class="category-tile cat-orange" data-category="Sosial"><span>⌂</span><b>Sosial</b></button>
+        <button class="category-tile cat-violet" data-category="Bahasa"><span>文</span><b>Bahasa</b></button>
+        <button class="category-tile cat-teal" data-category="Agama"><span>✧</span><b>Agama</b></button>
+        <button class="category-tile cat-amber" data-category="Keterampilan"><span>⚒</span><b>Keterampilan</b></button>
+      </div>
+    </section>
+
+    <section id="cari-buku" class="page-container section-block anchor-section">
+      <div class="section-heading"><div><span class="eyebrow">TEMUKAN BACAANMU</span><h2>Buku di Perpustakaan</h2><p id="book-summary">Memuat katalog dari perpustakaan...</p></div><button id="reset-filter" class="button button-quiet hidden" type="button">Reset filter <span>↺</span></button></div>
+      <div id="book-list" class="catalog-grid"></div>
+      <div id="book-empty" class="empty-state hidden"><span class="empty-symbol">▤</span><b id="book-empty-title">Belum ada buku di katalog</b><p id="book-empty-copy">Koleksi baru akan muncul di sini setelah ditambahkan pengelola.</p></div>
+      <p id="connection-message" class="connection-message hidden"></p>
+    </section>
+
+    <section id="digital" class="page-container section-block anchor-section">
+      <div class="digital-banner"><div class="digital-art" aria-hidden="true"><span>01</span><i>▤</i></div><div><span class="eyebrow">PERPUSTAKAAN DIGITAL</span><h2>Ilmu dalam genggaman.</h2><p>Ruang untuk membaca, menjelajah ide, dan terus belajar.</p></div><span class="coming-soon">SEGERA HADIR</span></div>
+    </section>
+
+    <section id="karya" class="page-container section-block anchor-section">
+      <div class="section-heading"><div><span class="eyebrow">RUANG INSPIRASI</span><h2>Karya Siswa &amp; Guru</h2><p>Apresiasi ide dan kreativitas warga sekolah.</p></div></div>
+      <div id="work-list" class="editorial-grid"></div>
+      <div id="work-empty" class="empty-state compact-empty"><span class="empty-symbol">✳</span><b>Belum ada karya yang diterbitkan</b><p>Karya siswa dan guru akan tampil di sini.</p></div>
+    </section>
+
+    <section id="berita" class="page-container section-block anchor-section">
+      <div class="section-heading"><div><span class="eyebrow">KABAR PERPUSTAKAAN</span><h2>Berita &amp; Kegiatan</h2><p>Ikuti informasi dan aktivitas terbaru sekolah.</p></div></div>
+      <div id="news-list" class="news-grid"></div>
+      <div id="news-empty" class="empty-state compact-empty"><span class="empty-symbol">◷</span><b>Belum ada berita terbaru</b><p>Informasi kegiatan akan dibagikan di sini.</p></div>
+    </section>
+
+    <section id="informasi" class="page-container section-block anchor-section">
+      <div class="section-heading"><div><span class="eyebrow">KUNJUNGI KAMI</span><h2>Informasi Perpustakaan</h2></div></div>
+      <div class="info-grid">
+        <article class="info-card"><span class="info-icon icon-blue">⌖</span><small>ALAMAT</small><p id="library-address">SMK Bhina Karya Karanganyar<br>Karanganyar, Jawa Tengah</p></article>
+        <article class="info-card"><span class="info-icon icon-green">◷</span><small>JAM OPERASIONAL</small><p id="library-hours">Senin–Jumat<br>07.00–15.00 WIB</p></article>
+        <article class="info-card"><span class="info-icon icon-violet">♡</span><small>LAYANAN</small><p>Hubungi petugas perpustakaan pada jam layanan sekolah.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="page-container footer-inner"><a href="#beranda" class="brand footer-brand"><span class="brand-mark">BK</span><span><b>Pustaka Sekolah</b><small id="footer-school">SMK Bhina Karya Karanganyar</small></span></a><nav aria-label="Tautan cepat"><a href="#cari-buku">Cari Buku</a><a href="#karya">Karya</a><a href="#berita">Berita</a><a href="#informasi">Informasi</a></nav><small>© <span id="current-year"></span> Pustaka Sekolah</small></div></footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
